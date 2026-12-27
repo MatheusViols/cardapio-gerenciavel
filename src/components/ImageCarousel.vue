@@ -36,13 +36,13 @@ const irPara = (i) =>
 .carrossel { position: relative; }
 .trilho {
   display: flex;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   background: var(--cor-fundo);
 }
-.trilho img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.trilho img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: start; }
 .seta {
   position: absolute;
   top: calc(50% - 22px);
