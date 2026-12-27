@@ -27,14 +27,21 @@ const promocoesVigentes = computed(() => {
   )
 })
 
-async function buscar(tabela, destino) {
-  const { data, error } = await supabase.from(tabela).select('*')
+// tamanhos vêm de produtos_tamanhos: só os disponíveis para cada produto
+const consultaProdutos = `id, nome,
+  modelos(id, url, ordem),
+  produtos_tamanhos(preco, descricao, tamanhos(id, nome, ordem))`
+
+const produtosVisiveis = computed(() => produtos.value.filter((p) => p.produtos_tamanhos.length))
+
+async function buscar(tabela, destino, colunas = '*') {
+  const { data, error } = await supabase.from(tabela).select(colunas)
   if (error) console.error(`Erro ao buscar ${tabela}:`, error.message)
   else destino.value = data
 }
 
 onMounted(() => {
-  buscar('produtos', produtos)
+  buscar('produtos', produtos, consultaProdutos)
   buscar('promocoes', promocoes)
 })
 </script>
@@ -49,7 +56,7 @@ onMounted(() => {
     <section id="produtos" class="secao">
       <SectionTitle v-bind="tema.secao" />
       <ProductGrid>
-        <ProductCard v-for="produto in produtos" :key="produto.id" v-bind="produto" />
+        <ProductCard v-for="produto in produtosVisiveis" :key="produto.id" v-bind="produto" />
       </ProductGrid>
     </section>
 
