@@ -45,6 +45,6 @@ const preco = computed(() =>
 
 <style scoped src="../assets/card.css"></style>
 <style scoped>
-.nome { margin: 0; padding: 12px; font-family: var(--fonte-texto); font-size: 1rem; }
+.nome { margin: 0; padding: 12px; font-family: var(--fonte-texto); font-size: 1.3rem; }
 .escolha { display: flex; flex: 1; flex-direction: column; min-height: 6rem; }
 </style>
