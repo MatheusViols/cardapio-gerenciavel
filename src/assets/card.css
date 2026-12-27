@@ -10,7 +10,7 @@
 }
 .card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
 .corpo { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px; }
-.corpo h3 { margin: 0; font-family: var(--fonte-texto); font-size: 1rem; overflow-wrap: anywhere; }
+.corpo h3 { margin: 0; font-family: var(--fonte-texto); font-size: 1.3rem; overflow-wrap: anywhere; }
 .corpo p { margin: 0; }
-.detalhe { font-size: .85rem; color: var(--cor-texto-suave); overflow-wrap: anywhere; }
-.preco { margin-top: auto !important; padding-top: 8px; font-weight: 700; }
+.detalhe { font-size: 1.1rem; color: var(--cor-texto); overflow-wrap: anywhere; }
+.preco { margin-top: auto !important; padding-top: 8px; font-size: 1.3rem; font-weight: 700; }
